@@ -1,4 +1,8 @@
 :root {
+  --avatar-background: #262242;
+  --avatar-text: white;
+  --focus-ring: #211649;
+  --focus-border: white;
   --page: #f1f1fb;
   --surface: #fff;
   --ink: #201e38;
@@ -6,6 +10,17 @@
   --line: #e6e4f0;
   --chip: #f0edff;
   --accent: #5142ad;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #141322;
+  --surface: #222137;
+  --ink: #fbfaff;
+  --muted: #c1bed8;
+  --line: #403e58;
+  --chip: #393456;
+  --accent: #ddd6ff;
 }
 
 * {
@@ -20,7 +35,7 @@ body {
   line-height: 1.5;
 }
 
-main {
+.profile-page {
   display: grid;
   place-items: center;
   min-height: 100vh;
@@ -28,7 +43,9 @@ main {
   padding: 1rem;
 }
 
-article {
+.profile-card {
+  --avatar-size: 6rem;
+
   position: relative;
   width: min(100%, 30rem);
   overflow: hidden;
@@ -37,53 +54,54 @@ article {
   box-shadow: 0 20px 60px #29205c1a, 0 3px 8px #29205c09;
 }
 
-.cover {
+.profile-cover {
   display: block;
   width: 100%;
   height: clamp(8rem, 34vw, 10rem);
+  object-fit: cover;
 }
 
-.details {
+.profile-details {
   padding: 0 clamp(1.25rem, 6vw, 2rem) 2rem;
   overflow-wrap: anywhere;
 }
 
-.avatar {
+.profile-avatar {
   position: relative;
   display: grid;
   place-items: center;
-  width: 6rem;
+  width: var(--avatar-size);
   aspect-ratio: 1;
-  margin-top: -3rem;
+  margin-top: calc(var(--avatar-size) / -2);
   border: 5px solid var(--surface);
   border-radius: 50%;
-  background: #262242;
-  color: white;
+  background: var(--avatar-background);
+  color: var(--avatar-text);
   font-size: 1.85rem;
   font-weight: 650;
   letter-spacing: -.04em;
 }
 
-h1 {
+.profile-name {
   margin: 1rem 0 .25rem;
   font-size: clamp(2rem, 8vw, 2.4rem);
   line-height: 1.15;
   letter-spacing: -.045em;
 }
 
-p {
+.profile-role {
   margin: 0;
   color: var(--muted);
   font-size: 1.1rem;
 }
 
-section {
+.profile-skills {
   margin-top: 1.6rem;
   padding-top: 1.4rem;
   border-top: 1px solid var(--line);
 }
 
-h2 {
+.skills-heading {
   margin: 0 0 .8rem;
   color: var(--muted);
   font-size: .75rem;
@@ -91,7 +109,7 @@ h2 {
   text-transform: uppercase;
 }
 
-ul {
+.skills-list {
   display: flex;
   flex-wrap: wrap;
   gap: .5rem;
@@ -100,7 +118,7 @@ ul {
   list-style: none;
 }
 
-li {
+.skills-list > li {
   padding: .45rem .8rem;
   border-radius: 2rem;
   background: var(--chip);
@@ -109,18 +127,7 @@ li {
   font-weight: 550;
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --page: #141322;
-  --surface: #222137;
-  --ink: #fbfaff;
-  --muted: #c1bed8;
-  --line: #403e58;
-  --chip: #393456;
-  --accent: #ddd6ff;
-}
-
-button {
+.theme-toggle {
   position: absolute;
   top: 1rem;
   right: 1rem;
@@ -134,17 +141,17 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+.theme-toggle:hover {
   background: var(--chip);
 }
 
-button:focus-visible {
-  outline: 3px solid #211649;
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
-  box-shadow: 0 0 0 6px white;
+  box-shadow: 0 0 0 6px var(--focus-border);
 }
 
-button svg {
+.theme-toggle svg {
   display: block;
   width: 100%;
   fill: none;
@@ -154,13 +161,16 @@ button svg {
   stroke-linejoin: round;
 }
 
-[aria-pressed="false"] .sun,
-[aria-pressed="true"] .moon {
+.theme-toggle[aria-pressed="false"] .sun,
+.theme-toggle[aria-pressed="true"] .moon {
   display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  body, article, li, button {
+  body,
+  .profile-card,
+  .skills-list > li,
+  .theme-toggle {
     transition: background-color .2s, color .2s;
   }
 }
