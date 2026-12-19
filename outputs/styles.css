@@ -1,6 +1,4 @@
 :root {
-  --avatar-background: #262242;
-  --avatar-text: white;
   --focus-ring: #211649;
   --focus-border: white;
   --page: #f1f1fb;
@@ -68,18 +66,14 @@ body {
 
 .profile-avatar {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: block;
   width: var(--avatar-size);
-  aspect-ratio: 1;
+  height: var(--avatar-size);
   margin-top: calc(var(--avatar-size) / -2);
   border: 5px solid var(--surface);
   border-radius: 50%;
-  background: var(--avatar-background);
-  color: var(--avatar-text);
-  font-size: 1.85rem;
-  font-weight: 650;
-  letter-spacing: -.04em;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .profile-name {
@@ -172,5 +166,69 @@ body {
   .skills-list > li,
   .theme-toggle {
     transition: background-color .2s, color .2s;
+  }
+}
+
+.contact-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .625rem;
+  margin-top: 1.75rem;
+}
+
+.contact-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.875rem;
+  padding: .625rem .5rem;
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contact-link svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact-link:hover {
+  border-color: var(--accent);
+  background: var(--chip);
+}
+
+.contact-email {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.contact-email:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.contact-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 27rem) {
+  .contact-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-email {
+    grid-column: 1 / -1;
   }
 }
