@@ -108,3 +108,59 @@ li {
   font-size: .875rem;
   font-weight: 550;
 }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #141322;
+  --surface: #222137;
+  --ink: #fbfaff;
+  --muted: #c1bed8;
+  --line: #403e58;
+  --chip: #393456;
+  --accent: #ddd6ff;
+}
+
+button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: .7rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--chip);
+}
+
+button:focus-visible {
+  outline: 3px solid #211649;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px white;
+}
+
+button svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[aria-pressed="false"] .sun,
+[aria-pressed="true"] .moon {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body, article, li, button {
+    transition: background-color .2s, color .2s;
+  }
+}
