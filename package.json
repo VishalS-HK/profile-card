@@ -2,6 +2,7 @@
   "name": "profile-card",
   "private": true,
   "scripts": {
+    "stage": "node scripts/stage.mjs",
     "test": "node --test tests/*.test.mjs",
     "test:browser": "node --test tests/browser.mjs"
   },
