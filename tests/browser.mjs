@@ -3,7 +3,8 @@ import { after, before, test } from "node:test";
 import { chromium } from "playwright";
 import axe from "axe-core";
 
-const profile = new URL("../outputs/index.html", import.meta.url).href;
+const directory = process.env.PROFILE_DIR ?? "outputs";
+const profile = new URL(`../${directory}/index.html`, import.meta.url).href;
 const contacts = {
   "Email me": "mailto:vishal.rsn21@gmail.com",
   LinkedIn: "https://www.linkedin.com/in/vishalsn/",
